@@ -63,9 +63,14 @@ def coordinator(state):
         plan = state["plan"]
     else:
         structured = get_llm().with_structured_output(Plan)
-        plan = (structured.invoke(planner_prompt(state))
-                or structured.invoke(planner_prompt(state))
-                or Plan(batches=[])).batches
+
+        def _plan():
+            try:
+                return structured.invoke(planner_prompt(state))
+            except Exception:
+                return None          # gpt-oss occasionally emits malformed tool calls
+
+        plan = (_plan() or _plan() or Plan(batches=[])).batches
     room = config.MAX_DELEGATIONS - state["delegations"]
     batch = plan[0].tasks[:room] if plan else []
     return {"batch": batch, "plan": plan[1:], "planned": True, "last_batch_size": len(batch),
