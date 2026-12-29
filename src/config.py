@@ -1,5 +1,6 @@
 """Settings shared by every module."""
 SCHEMA = "workspace.lending_agent"
+WAREHOUSE_ID = "0b72cf0bde33cba9"      # Serverless Starter Warehouse, used on Model Serving
 VOLUME_PATH = "/Volumes/workspace/lending_agent/docs"
 LLM_ENDPOINT = "databricks-gpt-oss-20b"   # confirm in Serving
 EMBEDDING_ENDPOINT = "databricks-gte-large-en"            # confirm in Serving
