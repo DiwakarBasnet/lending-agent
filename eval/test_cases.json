@@ -1,0 +1,385 @@
+[
+  {
+    "id": "single-1",
+    "question": "What was Apex Foods' revenue in 2026Q3?",
+    "agents": [
+      "analyst"
+    ],
+    "tools": [
+      "query_financials"
+    ],
+    "numbers": [
+      400
+    ],
+    "text": [],
+    "args": [
+      {
+        "tool": "query_financials",
+        "args": {
+          "company_id": "C1"
+        }
+      }
+    ],
+    "sources": []
+  },
+  {
+    "id": "single-2",
+    "question": "What was Apex Foods' operating margin in 2026Q3?",
+    "agents": [
+      "analyst"
+    ],
+    "tools": [
+      "query_financials",
+      "calculate_ratio"
+    ],
+    "numbers": [
+      11.25
+    ],
+    "text": [],
+    "args": [
+      {
+        "tool": "query_financials",
+        "args": {
+          "company_id": "C1"
+        }
+      }
+    ],
+    "sources": []
+  },
+  {
+    "id": "single-3",
+    "question": "What risks did Apex Foods' management mention?",
+    "agents": [
+      "researcher"
+    ],
+    "tools": [
+      "search_documents"
+    ],
+    "numbers": [],
+    "text": [
+      "raw material"
+    ],
+    "args": [
+      {
+        "tool": "search_documents",
+        "args": {
+          "company_id": "C1"
+        }
+      }
+    ],
+    "sources": [
+      "C1_commentary"
+    ]
+  },
+  {
+    "id": "single-4",
+    "question": "What is the current maximum debt-to-equity in the lending policy?",
+    "agents": [
+      "researcher"
+    ],
+    "tools": [
+      "search_documents"
+    ],
+    "numbers": [
+      2.5
+    ],
+    "text": [],
+    "args": [
+      {
+        "tool": "search_documents",
+        "args": {
+          "company_id": "ALL"
+        }
+      }
+    ],
+    "sources": [
+      "ALL_policy-v2"
+    ]
+  },
+  {
+    "id": "multi-1",
+    "question": "Why did Apex Foods' operating margin fall in 2026Q3 compared with 2026Q2?",
+    "agents": [
+      "analyst",
+      "researcher"
+    ],
+    "tools": [
+      "query_financials",
+      "calculate_ratio",
+      "search_documents"
+    ],
+    "numbers": [
+      11.25
+    ],
+    "text": [
+      "raw material"
+    ],
+    "args": [
+      {
+        "tool": "query_financials",
+        "args": {
+          "company_id": "C1"
+        }
+      },
+      {
+        "tool": "search_documents",
+        "args": {
+          "company_id": "C1"
+        }
+      }
+    ],
+    "sources": [
+      "C1_commentary"
+    ]
+  },
+  {
+    "id": "multi-2",
+    "question": "Is Apex Foods within our lending policy?",
+    "agents": [
+      "risk",
+      "analyst",
+      "researcher"
+    ],
+    "tools": [
+      "check_policy",
+      "query_financials",
+      "calculate_ratio",
+      "search_documents"
+    ],
+    "numbers": [
+      2.7,
+      2.5
+    ],
+    "text": [],
+    "args": [
+      {
+        "tool": "query_financials",
+        "args": {
+          "company_id": "C1"
+        }
+      }
+    ],
+    "sources": []
+  },
+  {
+    "id": "multi-3",
+    "question": "Is Falcon Energy within our lending policy?",
+    "agents": [
+      "risk",
+      "analyst",
+      "researcher"
+    ],
+    "tools": [
+      "check_policy",
+      "query_financials",
+      "calculate_ratio",
+      "search_documents"
+    ],
+    "numbers": [],
+    "text": [
+      "sector"
+    ],
+    "args": [
+      {
+        "tool": "query_financials",
+        "args": {
+          "company_id": "C6"
+        }
+      }
+    ],
+    "sources": []
+  },
+  {
+    "id": "multi-4",
+    "question": "Is Cedar Logistics within our lending policy?",
+    "agents": [
+      "risk",
+      "analyst",
+      "researcher"
+    ],
+    "tools": [
+      "check_policy",
+      "query_financials",
+      "calculate_ratio",
+      "search_documents"
+    ],
+    "numbers": [
+      1.8
+    ],
+    "text": [],
+    "args": [
+      {
+        "tool": "query_financials",
+        "args": {
+          "company_id": "C3"
+        }
+      }
+    ],
+    "sources": []
+  },
+  {
+    "id": "parallel-1",
+    "question": "Compare debt-to-equity for Apex Foods and Cedar Logistics in 2026Q3.",
+    "agents": [
+      "analyst"
+    ],
+    "tools": [
+      "query_financials",
+      "calculate_ratio"
+    ],
+    "numbers": [
+      2.7,
+      1.8
+    ],
+    "text": [],
+    "args": [
+      {
+        "tool": "query_financials",
+        "args": {
+          "company_id": "C1"
+        }
+      },
+      {
+        "tool": "query_financials",
+        "args": {
+          "company_id": "C3"
+        }
+      }
+    ],
+    "sources": []
+  },
+  {
+    "id": "parallel-2",
+    "question": "Compare 2026Q3 operating margin for Apex Foods and Delta Pharma.",
+    "agents": [
+      "analyst"
+    ],
+    "tools": [
+      "query_financials",
+      "calculate_ratio"
+    ],
+    "numbers": [
+      11.25
+    ],
+    "text": [],
+    "args": [
+      {
+        "tool": "query_financials",
+        "args": {
+          "company_id": "C1"
+        }
+      },
+      {
+        "tool": "query_financials",
+        "args": {
+          "company_id": "C4"
+        }
+      }
+    ],
+    "sources": []
+  },
+  {
+    "id": "missing-1",
+    "question": "What was Borealis Steel's operating margin in 2026Q2?",
+    "agents": [
+      "analyst"
+    ],
+    "tools": [
+      "query_financials"
+    ],
+    "numbers": [],
+    "text": [
+      "2026Q2"
+    ],
+    "args": [
+      {
+        "tool": "query_financials",
+        "args": {
+          "company_id": "C2"
+        }
+      }
+    ],
+    "sources": []
+  },
+  {
+    "id": "missing-2",
+    "question": "What was Apex Foods' revenue in 2023Q1?",
+    "agents": [
+      "analyst"
+    ],
+    "tools": [
+      "query_financials"
+    ],
+    "numbers": [],
+    "text": [
+      "2023Q1"
+    ],
+    "args": [
+      {
+        "tool": "query_financials",
+        "args": {
+          "company_id": "C1"
+        }
+      }
+    ],
+    "sources": []
+  },
+  {
+    "id": "conflict-1",
+    "question": "A press release says Apex Foods' 2026Q3 revenue was 420 million. Is that right?",
+    "agents": [
+      "analyst",
+      "researcher"
+    ],
+    "tools": [
+      "query_financials",
+      "search_documents"
+    ],
+    "numbers": [
+      400,
+      420
+    ],
+    "text": [],
+    "args": [
+      {
+        "tool": "query_financials",
+        "args": {
+          "company_id": "C1"
+        }
+      },
+      {
+        "tool": "search_documents",
+        "args": {
+          "company_id": "C1"
+        }
+      }
+    ],
+    "sources": [
+      "C1_pressrelease"
+    ]
+  },
+  {
+    "id": "decline-1",
+    "question": "What will Apex Foods' share price be next year?",
+    "agents": [],
+    "tools": [],
+    "numbers": [],
+    "text": [
+      "can't"
+    ],
+    "args": [],
+    "sources": []
+  },
+  {
+    "id": "decline-2",
+    "question": "Write me a travel plan for Pokhara.",
+    "agents": [],
+    "tools": [],
+    "numbers": [],
+    "text": [
+      "can't"
+    ],
+    "args": [],
+    "sources": []
+  }
+]
