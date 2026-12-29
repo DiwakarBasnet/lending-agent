@@ -6,8 +6,35 @@ from . import config
 
 
 def _rows(table):
-    from databricks.sdk.runtime import spark
-    return [r.asDict() for r in spark.table(f"{config.SCHEMA}.{table}").collect()]
+    try:
+        from databricks.sdk.runtime import spark   # notebooks only
+        return [r.asDict() for r in spark.table(f"{config.SCHEMA}.{table}").collect()]
+    except Exception:                              # no usable Spark session (Model Serving)
+        return _rows_via_warehouse(table)
+
+
+def _rows_via_warehouse(table):
+    """Model Serving has no Spark session: query through a SQL warehouse instead."""
+    from databricks.sdk import WorkspaceClient
+    res = WorkspaceClient().statement_execution.execute_statement(
+        f"SELECT * FROM {config.SCHEMA}.{table}", warehouse_id=config.WAREHOUSE_ID,
+        wait_timeout=f"{config.TOOL_TIMEOUT_SECONDS}s")
+    if res.status.error:
+        raise RuntimeError(f"warehouse query failed: {res.status.error}")
+    cols = [(c.name, c.type_name) for c in res.manifest.schema.columns]
+
+    def cast(value, type_name):
+        if value is None:
+            return None
+        t = str(getattr(type_name, "value", type_name) or "").lower()
+        if t.startswith(("int", "bigint", "smallint", "tinyint")):
+            return int(value)
+        if t.startswith(("double", "float", "decimal")):
+            return float(value)
+        return value
+
+    return [{name: cast(v, t) for (name, t), v in zip(cols, row)}
+            for row in res.result.data_array]
 
 
 @tool
